@@ -20,11 +20,16 @@ const EditProfile = ({ user }) => {
     const saveProfile = async () => {
         setError("");
 
-        if (!gender) {
-            setError("Please select gender");
+
+        if (!firstName || !lastName || !age || !photoURL || !skills || !gender) {
+            setError("All fields are required");
             return;
         }
 
+        if (Number(age) < 18) {
+            setError("Age must be 18 or above");
+            return;
+        }
         const payload = {
             firstName,
             lastName,
