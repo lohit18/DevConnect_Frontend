@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import UserProfile from './UserProfile';
 import axios from 'axios';
-import { BASE_URL } from '../utils/constants';
+import { BASE_URL, DEFAULT_PHOTO } from '../utils/constants';
 import { useDispatch } from 'react-redux';
 import { addUser } from '../utils/userSlice';
 
@@ -21,7 +21,7 @@ const EditProfile = ({ user }) => {
         setError("");
 
 
-        if (!firstName || !lastName || !age || !photoURL || !skills || !gender) {
+        if (!firstName || !lastName || !age || !skills || !gender) {
             setError("All fields are required");
             return;
         }
@@ -34,7 +34,7 @@ const EditProfile = ({ user }) => {
             firstName,
             lastName,
             age: Number(age),
-            photoURL,
+            photoURL : photoURL.trim() || DEFAULT_PHOTO,
             gender,
             skills
         };
