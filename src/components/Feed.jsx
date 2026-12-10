@@ -31,7 +31,7 @@ const Feed = () => {
 
 if (feed.length === 0) {
   return (
-    <h1 className="text-center my-10 text-2xl">
+    <h1 className="text-center my-10 px-4 text-xl sm:text-2xl">
       No new users to show. Please check back later!!
     </h1>
   );
@@ -39,7 +39,7 @@ if (feed.length === 0) {
 
   return (
     feed && (
-      <div className="flex justify-center my-10">
+      <div className="flex justify-center px-4 py-6  sm:my-10">
         <UserCard user={feed[0]} />
       </div>
     )

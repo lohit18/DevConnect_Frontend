@@ -28,7 +28,7 @@ const UserCard = ({ user }) => {
   return (
     <div className="card w-full max-w-sm bg-base-100 shadow-xl rounded-2xl overflow-hidden">
 
-      <figure className="h-72 sm:h-80 overflow-hidden flex items-center justify-center">
+      <figure className="h-64 sm:h-80 overflow-hidden flex items-center justify-center">
     <img
     src={photoURL ? photoURL : defaultImage}
     alt="profile"
