@@ -35,15 +35,15 @@ const Body = () => {
         fetchUser();
     }, []);
     return (
-        <div>
+        
              <div className="flex flex-col min-h-screen">
             <Navbar />
-            <div className="flex-1 pb-16 flex flex-col"> 
+            <div className="flex-1 flex flex-col"> 
                 <Outlet />
             </div>
             <Footer />
         </div>
-        </div>
+        
     );
 };
 

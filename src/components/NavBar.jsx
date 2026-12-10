@@ -36,11 +36,11 @@ const Navbar = () => {
   className="navbar shadow-sm bg-gray-900"
 >
     <div className="flex-1">
-      <Link to="/" className="btn btn-ghost text-2xl hover:bg-indigo-500  p-5" >🌊DevTinder</Link>
+      <Link to="/" className="btn btn-ghost text-xl sm:text-2xl hover:bg-indigo-500 px-2 sm:p-5" >🌊DevTinder</Link>
     </div>{user && (
-      <div className="flex items-center gap-3">
-        <div className="form-control capitalize" >{user.firstName}</div>
-        <div className="dropdown dropdown-end mx-5 flex">
+      <div className="flex items-center gap-2 sm:gap-3">
+        <div className="form-control capitalize truncate max-w-24 sm:max-w-none" >{user.firstName}</div>
+        <div className="dropdown dropdown-end mx-2 sm:mx-5 flex">
           <div tabIndex={0} role="button" className="btn btn-ghost btn-circle avatar">
             <div className="w-10 rounded-full">
               <img
@@ -52,7 +52,7 @@ const Navbar = () => {
           </div>
           <ul
             tabIndex={0}
-            className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
+            className="menu menu-sm dropdown-content bg-base-100 rounded-box z-10 mt-3 w-52 p-2 shadow">
             <li>
               <Link to="/profile" className="justify-between">
                 Profile<span className="badge">New</span>

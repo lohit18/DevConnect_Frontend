@@ -70,10 +70,10 @@ const EditProfile = ({ user }) => {
 
     return (
         <>
-            <div className="min-h-screen bg-base-200 py-10 px-4">
-                <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-start">
+            <div className="flex-1 bg-base-200 py-6 sm:py-10 px-4">
+                <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 items-start">
                     {/* EDIT FORM */}
-                    <div className="card bg-base-100 shadow-xl rounded-2xl">
+                    <div className="card bg-base-100 shadow-xl rounded-2xl min-w-0">
                         <div className="card-body space-y-3">
                             <h2 className="card-title justify-center text-2xl font-bold">
                                 Edit Profile
@@ -144,7 +144,7 @@ const EditProfile = ({ user }) => {
                     </div>
 
                     {/* PREVIEW CARD */}
-                    <div className="flex justify-center">
+                    <div className="flex justify-center min-w-0">
                         <UserProfile
                             user={{ firstName, lastName, age, photoURL, gender, skills }}
                         />

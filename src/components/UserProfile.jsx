@@ -1,35 +1,15 @@
-import { useDispatch } from "react-redux";
-import { BASE_URL } from "../utils/constants";
-import { removeUserFeed } from "../utils/feedSlice";
-import axios from "axios";
 
 const UserProfile = ({ user }) => {
-  const { _id, firstName, lastName, photoURL, age, gender, skills } = user;
-  
-  const dispatch = useDispatch();
+  const { firstName, lastName, photoURL, age, gender, skills } = user;
+
   const defaultImage =`https://api.dicebear.com/7.x/pixel-art-neutral/svg?seed=terminal-${firstName}`;
 
-  const handleSendRequest = async(status) =>{
-    try{
-      const res = await axios.post( 
-        BASE_URL+ "/send/"+ status + "/" + user._id,
-        {},
-      {withCredentials: true},
-    );
-    
-    dispatch(removeUserFeed(user._id));
-    }
-
-    catch(err){
-      console.log(err.response?.data || err.message);
-    }
-
-  }
+  
 
   return (
-    <div className="card w-96 bg-base-100 shadow-xl rounded-2xl overflow-hidden">
+    <div className="card w-full max-w-sm bg-base-100 shadow-xl rounded-2xl overflow-hidden">
 
-      <figure className="h-88 overflow-hidden flex items-center justify-center">
+      <figure className="h-72 sm:h-80 overflow-hidden flex items-center justify-center">
     <img
     src={photoURL ? photoURL : defaultImage}
     alt="profile"
