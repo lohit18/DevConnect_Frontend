@@ -1,3 +1,3 @@
-export const BASE_URL = "https://devconnect-backend-cid9.onrender.com";
+export const BASE_URL = import.meta.env.DEV ? "http://localhost:3000" : "/api";
 
-export const DEFAULT_PHOTO = "https://devconnectl.netlify.app/default-avatar.jpg"
+export const DEFAULT_PHOTO = "/default-avatar.jpg"
