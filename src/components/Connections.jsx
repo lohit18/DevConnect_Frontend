@@ -1,15 +1,15 @@
 import axios from 'axios';
-import { BASE_URL } from '../utils/constants';
 import { useEffect } from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
+import { BASE_URL, DEFAULT_PHOTO } from '../utils/constants';
 import { addConnection } from '../utils/connectionSlice';
-import { useSelector } from 'react-redux';
-
+import { DEMO_CONNECTIONS } from '../utils/demoData';
 
 const Connections = () => {
 
     const dispatch = useDispatch();
     const connections = useSelector((state) => state.connections);
+
     const fetchConnections = async () => {
         try {
             const res = await axios.get(BASE_URL + "/connections", {
@@ -17,39 +17,43 @@ const Connections = () => {
             });
             dispatch(addConnection(res.data.data));
         } catch (err) {
-             console.log(err.response?.data);
+            console.log(err.response?.data);
         }
-
     };
 
     useEffect(() => {
         fetchConnections();
     }, []);
 
-    if (!connections) return;
+    if (!connections) return null;
 
-    if (connections.length === 0) return <h1 className="text-center my-10">No Connections Found</h1>
+    // show sample cards only while there are no real connections
+    const isDemo = connections.length === 0;
+    const list = isDemo ? DEMO_CONNECTIONS : connections;
 
     return (
-        <div className=" text-center my-10">
+        <div className="text-center my-10 px-4">
             <h1 className="text-3xl text-white font-bold">Connections</h1>
-            
-            {connections.map((connection) => {
-                const {_id, firstName, lastName, photoURL, age, gender, skills } = connection;
+
+            {isDemo && (
+                <p className="text-sm text-gray-400 mt-2">
+                    Sample data shown. It disappears when you get real connections.
+                </p>
+            )}
+
+            {list.map((connection) => {
+                const { _id, firstName, lastName, photoURL, age, gender, skills } = connection;
                 return (
-                    <div key={_id} 
-                    className="flex m-4 p-4 rounded-lg bg-base-300 w-1/2 mx-auto">
-                        <div>
-                            <img alt='photo'
-                                className="w-20 h-20 rounded-full"
-                                src={photoURL || "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSR6bhMxYmN54ydUVb4gTLT585jqUvcl3CM0A&s"} />
-                        </div>
-                        <div className='text-left mx-4'>
+                    <div key={_id}
+                        className="flex items-center gap-4 my-4 p-4 rounded-lg bg-base-300 w-full max-w-xl mx-auto">
+                        <img alt="photo"
+                            className="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover shrink-0"
+                            src={photoURL || DEFAULT_PHOTO} />
+                        <div className="text-left min-w-0">
                             <h2 className="font-bold text-xl">{firstName + " " + lastName}</h2>
-                            {age && gender && <p>{age + ", " + gender} </p>}
+                            {age && gender && <p>{age + ", " + gender}</p>}
                             {skills && skills.length > 0 && <p>Skills : {skills.join(", ")}</p>}
                         </div>
-
                     </div>
                 );
             })}
